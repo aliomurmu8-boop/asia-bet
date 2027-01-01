@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>ASIA-BET - Gaming Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Inter', sans-serif; background: #111827; margin: 0; padding: 0; color: #1f2937; }
+        #app-shell { max-width: 430px; min-height: 100vh; margin: 0 auto; background: #f7f8ff; position: relative; box-shadow: 0 0 36px rgba(0, 0, 0, 0.55); overflow-x: hidden; }
+        .bg-coral { background: linear-gradient(90deg, #f95959 0%, #ff7b6b 100%); }
+        .bg-coral-soft { background: linear-gradient(135deg, #f95959 0%, #ff8f7a 100%); }
+        .text-coral { color: #f95959; }
+        .border-coral { border-color: #f95959; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .animate-marquee { display: inline-block; white-space: nowrap; animation: marquee 18s linear infinite; }
+        .ticket-card { background: linear-gradient(135deg, #f95959 0%, #ff8a75 100%); position: relative; border-radius: 14px; }
+        .notch { position: absolute; width: 18px; height: 18px; background: #f7f8ff; border-radius: 50%; left: 50%; transform: translateX(-50%); }
+        .notch-top { top: -9px; } .notch-bottom { bottom: -9px; }
+        .wg-ball { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; box-shadow: inset 0 -3px 6px rgba(0,0,0,0.22), 0 3px 6px rgba(0,0,0,0.14); cursor: pointer; }
+        .wg-ball-inner { width: 31px; height: 31px; background: rgba(255,255,255,0.94); border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+        .wg-ball-sm { width: 24px; height: 24px; font-size: 0.72rem; }
+        .wg-ball-sm .wg-ball-inner { width: 17px; height: 17px; }
+        .wg-green { background: linear-gradient(135deg, #18b660, #0d8544); color: #18b660; }
+        .wg-red { background: linear-gradient(135deg, #fb4e4e, #d42a2a); color: #fb4e4e; }
+        .wg-vr { background: linear-gradient(135deg, #b659fe 50%, #fb4e4e 50%); color: #fb4e4e; }
+        .wg-vg { background: linear-gradient(135deg, #b659fe 50%, #18b660 50%); color: #18b660; }
+        .nav-diamond { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(180deg, #ff7a70 0%, #f95959 100%); border: 4px solid #fff; box-shadow: 0 -2px 12px rgba(249, 89, 89, 0.4); display: flex; align-items: center; justify-content: center; margin-top: -26px; }
+        .draw-card { width: 124px; height: 164px; background: #fff; border-radius: 18px; box-shadow: 0 14px 30px rgba(0,0,0,0.35); display: flex; align-items: center; justify-content: center; font-size: 5.2rem; font-weight: 900; color: #fb4e4e; }
+        .ring-main { background: conic-gradient(#f95959 0% 98.42%, #e5e7eb 98.42% 100%); }
+        .ring-third { background: conic-gradient(#f95959 0% 1.58%, #e5e7eb 1.58% 100%); }
+        .ring-hole { width: 84px; height: 84px; background: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.95rem; color: #111827; }
+        .bet-notch { position: relative; }
+        .bet-notch::after { content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%); border-width: 10px 14px 0 14px; border-style: solid; border-color: #ffa82e transparent transparent transparent; }
+    </style>
+</head>
+<body>
+<div id="app-shell">
+    <!-- Toast -->
+    <div id="toast" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[140] bg-gray-900/95 text-white px-5 py-2.5 rounded-full text-xs font-semibold shadow-2xl flex items-center gap-2 whitespace-nowrap">
+        <i id="toast-icon" class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toast-msg">Notification</span>
+    </div>
+
+    <!-- ================= 1. LOGIN VIEW ================= -->
+    <section id="view-login" class="app-view hidden min-h-screen bg-[#f7f8ff] flex flex-col">
+        <div class="bg-coral text-white px-5 pt-4 pb-8">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-8"></div>
+                <div class="text-2xl font-black italic tracking-tight">ASIA-BET</div>
+                <div class="flex items-center gap-1 bg-white/20 px-2.5 py-1 rounded-full text-xs font-bold">🇺🇸 EN</div>
+            </div>
+            <h1 class="text-xl font-bold">Log in</h1>
+            <p class="text-xs text-white/90 mt-1">Enter 01******* phone number and confirm password</p>
+        </div>
+        <div class="flex-1 bg-white -mt-4 rounded-t-3xl px-5 pt-5 pb-10">
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2"><i class="fa-solid fa-mobile-screen text-coral"></i>Phone number</label>
+                    <div class="flex gap-2">
+                        <div class="w-20 bg-[#f7f8ff] rounded-xl px-3 py-3 text-sm font-semibold text-gray-700 flex items-center justify-center">+880</div>
+                        <input id="login-phone" type="tel" required maxlength="11" placeholder="01*******" oninput="maskPhoneHint('login-phone','login-phone-mask')" class="flex-1 bg-[#f7f8ff] rounded-xl px-4 py-3 text-sm font-bold outline-none">
+                    </div>
+                    <p id="login-phone-mask" class="text-[11px] text-gray-500 mt-1">Format: 01*******</p>
+                </div>
+                <div>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2"><i class="fa-solid fa-lock text-coral"></i>Password</label>
+                    <div class="relative">
+                        <input id="login-pass" type="password" required minlength="6" placeholder="Password" class="w-full bg-[#f7f8ff] rounded-xl px-4 py-3 pr-11 text-sm outline-none">
+                        <button type="button" onclick="togglePass('login-pass', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa-regular fa-eye-slash"></i></button>
+                    </div>
+                </div>
+                <div>
+                    <label class="flex items-center gap-2 text-sm font-semibold text-gray-800 mb-2"><i class="fa-solid fa-lock text-coral"></i>Confirm password</label>
+                    <div class="relative">
+                        <input id="login-confirm" type="password" required minlength="6" placeholder="Confirm password" class="w-full bg-[#f7f8ff] rounded-xl px-4 py-3 pr-11 text-sm outline-none">
+                        <button type="button" onclick="togglePass('login-confirm', this)" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400"><i class="fa-regular fa-eye-slash"></i></button>
+                    </div>
+                </div>
+                <div class="pt-3 space-y-3">
+                    <button type="submit" class="w-full bg-coral text-white font-bold py-3.5 rounded-full shadow-lg">Log in</button>
+                    <button type="button" onclick="showView('register')" class="w-full bg-white border border-coral text-coral font-bold py-3 rounded-full">Register (৳50 Welcome Bonus)</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= 2. REGISTER VIEW ================= -->
+    <section id="view-register" class="app-view hidden min-h-screen bg-[#f7f8ff] flex flex-col">
+        <div class="bg-coral text-white px-4 pt-4 pb-8">
+            <div class="flex items-center justify-between">
+                <button onclick="showView('login')" class="w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="text-2xl font-black italic tracking-tight">ASIA-BET</div>
+                <div class="flex items-center gap-1 bg-white/20 px-2.5 py-1 rounded-full text-xs font-bold">🇺🇸 EN</div>
+            </div>
+        </div>
+        <div class="flex-1 bg-white -mt-4 rounded-t-3xl px-5 pt-5 pb-10">
+            <div class="flex flex-col items-center border-b-2 border-coral pb-3 mb-4">
+                <i class="fa-solid fa-mobile-screen-button text-coral text-2xl mb-1"></i>
+                <span class="text-coral font-bold text-base">Register your phone</span>
+                <span class="text-[11px] text-green-600 font-bold mt-0.5">Get ৳50 Welcome Bonus on registration!</span>
+            </div>
+            <form onsubmit="handleRegister(event)" class="space-y-3.5">
+                <div>
+                    <label class="text-sm font-semibold text-gray-800 block mb-1.5"><i class="fa-solid fa-mobile-screen text-coral mr-1"></i>Phone number</label>
+                    <div class="flex gap-2">
+                        <div class="w-20 bg-[#f7f8ff] rounded-xl px-3 py-3 text-sm font-semibold text-gray-700 flex items-center justify-center">+880</div>
+                        <input id="reg-phone" type="tel" required maxlength="11" placeholder="01*******" oninput="maskPhoneHint('reg-phone','reg-phone-mask')" class="flex-1 bg-[#f7f8ff] rounded-xl px-4 py-3 text-sm font-bold outline-none">
+                    </div>
+                    <p id="reg-phone-mask" class="text-[11px] text-red-500 font-medium mt-1">01*******</p>
+                </div>
+                <div>
+                    <label class="text-sm font-semibold text-gray-800 block mb-1.5"><i class="fa-solid fa-lock text-coral mr-1"></i>Set password</label>
+                    <input id="reg-pass" type="password" required minlength="6" placeholder="Set password" class="w-full bg-[#f7f8ff] rounded-xl px-4 py-3 text-sm outline-none">
+                </div>
+                <div>
+                    <label class="text-sm font-semibold text-gray-800 block mb-1.5"><i class="fa-solid fa-lock text-coral mr-1"></i>Confirm password</label>
+                    <input id="reg-confirm" type="password" required minlength="6" placeholder="Confirm password" class="w-full bg-[#f7f8ff] rounded-xl px-4 py-3 text-sm outline-none">
+                </div>
+                <div>
+                    <label class="text-sm font-semibold text-gray-800 block mb-1.5"><i class="fa-solid fa-envelope-open-text text-coral mr-1"></i>Invite code <span class="text-red-500">*</span></label>
+                    <input id="reg-invite" type="text" required placeholder="Please enter the invitation code" class="w-full bg-[#f7f8ff] rounded-xl px-4 py-3 text-sm font-bold text-gray-800 outline-none">
+                </div>
+                <label class="flex items-center gap-2 text-xs text-gray-500 pt-1 cursor-pointer">
+                    <input id="reg-agree" type="checkbox" checked class="w-4 h-4 accent-[#f95959]">
+                    <span>I have read and agree 【Privacy Agreement】</span>
+                </label>
+                <div class="pt-2 space-y-3">
+                    <button type="submit" class="w-full bg-coral text-white font-bold py-3.5 rounded-full shadow-lg">Register</button>
+                    <button type="button" onclick="showView('login')" class="w-full bg-white border border-coral text-gray-500 font-semibold py-3 rounded-full">I have an account <span class="text-coral font-bold ml-1">Login</span></button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= 3. HOME VIEW ================= -->
+    <section id="view-home" class="app-view pb-24">
+        <header class="bg-white sticky top-0 z-30 px-4 py-3 flex items-center justify-between shadow-sm">
+            <div class="text-2xl font-black italic text-coral tracking-tight">ASIA-BET</div>
+            <div class="flex items-center gap-2">
+                <button onclick="openDepositFlow()" class="bg-coral text-white text-xs font-extrabold px-3 py-1.5 rounded-full flex items-center gap-1">
+                    ৳<span class="bal-val">0.00</span> <i class="fa-solid fa-circle-plus text-[11px]"></i>
+                </button>
+                <button onclick="showComingSoon('App Download')" class="w-8 h-8 rounded-full bg-red-50 text-coral flex items-center justify-center"><i class="fa-solid fa-download text-sm"></i></button>
+            </div>
+        </header>
+        <div class="p-3 space-y-3">
+            <div class="bg-gradient-to-r from-red-600 via-[#f95959] to-[#ff8f7a] rounded-2xl p-4 text-white shadow-md relative overflow-hidden">
+                <div class="relative z-10 max-w-[78%]">
+                    <span class="bg-white/20 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Official ASIA-BET</span>
+                    <h2 class="text-sm font-black leading-snug mt-1">WinGo 30sec is live! Invite 5 members to deposit ৳300 in 24h for ৳500 bonus.</h2>
+                    <button onclick="showView('wingo')" class="mt-2.5 bg-yellow-400 text-red-900 text-xs font-extrabold px-3.5 py-1 rounded-full shadow">Play WinGo 30sec</button>
+                </div>
+                <i class="fa-solid fa-trophy text-7xl text-white/20 absolute -right-2 -bottom-2"></i>
+            </div>
+            <div class="bg-white rounded-full px-3 py-1.5 flex items-center gap-2 shadow-sm text-xs text-gray-600 overflow-hidden">
+                <i class="fa-solid fa-volume-high text-coral shrink-0"></i>
+                <div class="overflow-hidden flex-1"><span class="animate-marquee">ASIA-BET: ৳50 Welcome Bonus on registration • WinGo 30sec live • Invitation, Weekly & Monthly Salary active</span></div>
+                <button onclick="openDepositFlow()" class="bg-coral text-white px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0">Deposit</button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="showComingSoon('Popular')" class="bg-gradient-to-br from-blue-500 to-indigo-500 rounded-xl p-2.5 text-white flex flex-col items-center gap-1 shadow-sm"><span class="text-2xl">🏆</span><span class="text-xs font-bold">Popular</span></button>
+                <button onclick="showView('wingo')" class="bg-gradient-to-br from-purple-500 to-fuchsia-500 rounded-xl p-2.5 text-white flex flex-col items-center gap-1 shadow-sm"><span class="text-2xl">🎱</span><span class="text-xs font-bold">Lottery</span></button>
+                <button onclick="showComingSoon('Slots')" class="bg-gradient-to-br from-cyan-500 to-teal-500 rounded-xl p-2.5 text-white flex flex-col items-center gap-1 shadow-sm"><span class="text-2xl">🎰</span><span class="text-xs font-bold">Slots</span></button>
+            </div>
+            <div class="grid grid-cols-3 gap-2 bg-gradient-to-r from-[#ff7a59] to-[#ff9f7f] rounded-xl p-2 text-white shadow-sm">
+                <button onclick="showComingSoon('Sports')" class="flex flex-col items-center py-1"><span class="text-xl">⚽</span><span class="text-xs font-bold">Sports</span></button>
+                <button onclick="showComingSoon('Casino')" class="flex flex-col items-center py-1 border-x border-white/25"><span class="text-xl">🎲</span><span class="text-xs font-bold">Casino</span></button>
+                <button onclick="showComingSoon('Rummy')" class="flex flex-col items-center py-1"><span class="text-xl">🃏</span><span class="text-xs font-bold">Rummy</span></button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+                <button onclick="showComingSoon('Fishing')" class="bg-gradient-to-r from-orange-400 to-amber-500 rounded-xl px-4 py-3 text-white flex items-center justify-between shadow-sm"><span class="text-3xl">🦈</span><span class="font-extrabold text-sm">Fishing</span></button>
+                <button onclick="showComingSoon('Original')" class="bg-gradient-to-r from-pink-400 to-rose-500 rounded-xl px-4 py-3 text-white flex items-center justify-between shadow-sm"><span class="text-3xl">✈️</span><span class="font-extrabold text-sm">Original</span></button>
+            </div>
+
+            <div>
+                <div class="flex items-center gap-2 mb-2 px-1"><span class="w-1 h-4 bg-coral rounded-full"></span><h3 class="font-extrabold text-sm text-gray-800">Lottery</h3></div>
+                <div onclick="showView('wingo')" class="bg-coral-soft rounded-2xl p-4 text-white flex items-center justify-between shadow-md cursor-pointer">
+                    <div>
+                        <div class="text-xl font-black">Win Go 30sec</div>
+                        <div class="text-xs opacity-90 mt-0.5">Guess Number • Green / Red / Violet</div>
+                        <div class="text-[10px] bg-white/20 inline-block px-2 py-0.5 rounded-full mt-1">ACTIVE MARKET</div>
+                    </div>
+                    <div class="flex items-center -space-x-2">
+                        <div class="wg-ball wg-green wg-ball-sm border-2 border-white"><div class="wg-ball-inner">4</div></div>
+                        <div class="wg-ball wg-red wg-ball-sm border-2 border-white w-10 h-10 text-base"><div class="wg-ball-inner w-7 h-7">9</div></div>
+                        <div class="wg-ball wg-vr wg-ball-sm border-2 border-white"><div class="wg-ball-inner">0</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4. WINGO 30SEC VIEW ================= -->
+    <section id="view-wingo" class="app-view hidden pb-10">
+        <div class="bg-coral text-white px-3 pt-3 pb-14">
+            <div class="flex items-center justify-between mb-3">
+                <button onclick="showView('home')" class="w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-chevron-left text-lg"></i></button>
+                <div class="text-xl font-black italic">ASIA-BET</div>
+                <button onclick="showComingSoon('Customer Service')" class="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center"><i class="fa-solid fa-headset text-xs"></i></button>
+            </div>
+            <div class="bg-white rounded-2xl p-3.5 text-center shadow-sm">
+                <div class="text-xl font-black text-gray-900">৳<span class="bal-val">0.00</span></div>
+                <div class="text-[11px] text-gray-500 mb-2.5"><i class="fa-solid fa-wallet text-coral mr-1"></i>Wallet balance</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="showView('withdraw')" class="bg-[#f95959] text-white font-bold py-2 rounded-full text-xs">Withdraw</button>
+                    <button onclick="openDepositFlow()" class="bg-[#18b660] text-white font-bold py-2 rounded-full text-xs">Deposit</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-3 -mt-6">
+            <div class="bg-white rounded-2xl p-1.5 grid grid-cols-4 gap-1 shadow-sm">
+                <button class="bg-coral text-white rounded-xl py-2 text-[10px] font-bold flex flex-col items-center"><i class="fa-regular fa-clock text-base mb-0.5"></i>WinGo<br>30sec</button>
+                <button onclick="showComingSoon('WinGo 1Min')" class="text-gray-400 rounded-xl py-2 text-[10px] font-bold flex flex-col items-center"><i class="fa-regular fa-clock text-base mb-0.5"></i>WinGo<br>1Min</button>
+                <button onclick="showComingSoon('WinGo 3Min')" class="text-gray-400 rounded-xl py-2 text-[10px] font-bold flex flex-col items-center"><i class="fa-regular fa-clock text-base mb-0.5"></i>WinGo<br>3Min</button>
+                <button onclick="showComingSoon('WinGo 5Min')" class="text-gray-400 rounded-xl py-2 text-[10px] font-bold flex flex-col items-center"><i class="fa-regular fa-clock text-base mb-0.5"></i>WinGo<br>5Min</button>
+            </div>
+        </div>
+
+        <div class="px-3 mt-3">
+            <div class="ticket-card text-white p-3.5 shadow-md flex items-center justify-between">
+                <div class="notch notch-top"></div><div class="notch notch-bottom"></div>
+                <div class="w-1/2 pr-2 border-r border-dashed border-white/40">
+                    <button onclick="showComingSoon('How to play')" class="border border-white/80 rounded-full px-2.5 py-0.5 text-[10px] font-semibold mb-1.5 inline-flex items-center gap-1"><i class="fa-regular fa-file-lines"></i>How to play</button>
+                    <div class="text-xs font-bold mb-1">WinGo 30sec</div>
+                    <div id="wg-recent-5" class="flex items-center gap-1"></div>
+                </div>
+                <div class="w-1/2 pl-3 text-right">
+                    <div class="text-xs font-semibold mb-1">Time remaining</div>
+                    <div id="wg-timer" class="flex justify-end gap-1 font-mono font-black text-xl">
+                        <span class="bg-white text-gray-900 rounded px-1.5">0</span><span class="bg-white text-gray-900 rounded px-1.5">0</span><span>:</span><span class="bg-white text-gray-900 rounded px-1.5">3</span><span class="bg-white text-gray-900 rounded px-1.5">0</span>
+                    </div>
+                    <div id="wg-period" class="text-[11px] font-bold mt-1.5">20270101100051192</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-3 mt-3">
+            <div class="bg-white rounded-2xl p-3 shadow-sm space-y-3">
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="openWgBet('Green', 'bg-[#18b660]')" class="bg-[#18b660] text-white font-bold py-2.5 rounded-xl text-sm">Green</button>
+                    <button onclick="openWgBet('Violet', 'bg-[#b659fe]')" class="bg-[#b659fe] text-white font-bold py-2.5 rounded-xl text-sm">Violet</button>
+                    <button onclick="openWgBet('Red', 'bg-[#fb4e4e]')" class="bg-[#fb4e4e] text-white font-bold py-2.5 rounded-xl text-sm">Red</button>
+                </div>
+                <div id="wg-balls-grid" class="bg-[#f7f8ff] rounded-xl p-2.5 grid grid-cols-5 gap-y-2.5 justify-items-center"></div>
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                    <button onclick="openWgBet(String(Math.floor(Math.random()*10)), 'bg-coral')" class="border border-coral text-coral text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0">Random</button>
+                    <button onclick="setWgMult(1,this)" class="wg-mult-btn bg-[#18b660] text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0">X1</button>
+                    <button onclick="setWgMult(5,this)" class="wg-mult-btn bg-[#f7f8ff] text-gray-600 text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0">X5</button>
+                    <button onclick="setWgMult(10,this)" class="wg-mult-btn bg-[#f7f8ff] text-gray-600 text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0">X10</button>
+                    <button onclick="setWgMult(20,this)" class="wg-mult-btn bg-[#f7f8ff] text-gray-600 text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0">X20</button>
+                    <button onclick="setWgMult(50,this)" class="wg-mult-btn bg-[#f7f8ff] text-gray-600 text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0">X50</button>
+                    <button onclick="setWgMult(100,this)" class="wg-mult-btn bg-[#f7f8ff] text-gray-600 text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0">X100</button>
+                </div>
+                <div class="grid grid-cols-2 rounded-full overflow-hidden">
+                    <button onclick="openWgBet('Big', 'bg-[#ffa82e]')" class="bg-[#ffa82e] text-white font-bold py-2.5 text-sm">Big</button>
+                    <button onclick="openWgBet('Small', 'bg-[#6da7f4]')" class="bg-[#6da7f4] text-white font-bold py-2.5 text-sm">Small</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="px-3 mt-4">
+            <div class="grid grid-cols-3 gap-2 mb-2.5">
+                <button onclick="switchWgTab('history')" id="wgtab-history" class="bg-coral text-white font-bold text-xs py-2.5 rounded-xl">Game history</button>
+                <button onclick="showComingSoon('Chart')" class="bg-white text-gray-600 font-semibold text-xs py-2.5 rounded-xl">Chart</button>
+                <button onclick="switchWgTab('my')" id="wgtab-my" class="bg-white text-gray-600 font-semibold text-xs py-2.5 rounded-xl">My history</button>
+            </div>
+            <div id="wg-panel-history" class="bg-white rounded-xl overflow-hidden shadow-sm">
+                <div class="bg-coral text-white grid grid-cols-12 text-xs font-bold py-2.5 text-center"><div class="col-span-5">Period</div><div class="col-span-2">Number</div><div class="col-span-3">Big Small</div><div class="col-span-2">Color</div></div>
+                <div id="wg-history-rows" class="divide-y divide-gray-100 text-xs"></div>
+                <div class="py-3 flex items-center justify-center gap-4 text-xs font-bold text-gray-600 border-t border-gray-100">
+                    <button onclick="changeWgPage(-1)" class="w-8 h-8 rounded-lg bg-gray-100 flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span id="wg-page-label">1/50</span>
+                    <button onclick="changeWgPage(1)" class="w-8 h-8 rounded-lg bg-coral text-white flex items-center justify-center"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div id="wg-panel-my" class="hidden bg-white rounded-xl p-4 shadow-sm"><div id="wg-my-rows" class="space-y-2"></div></div>
+        </div>
+    </section>
+
+    <!-- ================= 5. ACTIVITY VIEW (SCREENSHOT MATCHED ADS) ================= -->
+    <section id="view-activity" class="app-view hidden pb-24">
+        <div class="bg-coral text-white px-4 pt-5 pb-6 text-center">
+            <div class="text-xl font-black italic mb-3">ASIA-BET</div>
+            <div class="grid grid-cols-2 divide-x divide-white/30">
+                <div><div class="text-[11px] opacity-90">Today's bonus</div><div class="text-lg font-black">৳<span id="act-bonus">0.00</span></div></div>
+                <div><div class="text-[11px] opacity-90">Total bonus</div><div class="text-lg font-black">৳<span id="act-total-bonus">3657.12</span></div></div>
+            </div>
+            <button onclick="openHistoryModal('deposit')" class="mt-4 bg-white text-coral text-xs font-extrabold px-7 py-2 rounded-full shadow">Bonus details</button>
+        </div>
+
+        <div class="p-3 space-y-3">
+            <div class="bg-white rounded-2xl p-3 shadow-sm grid grid-cols-4 gap-2 text-center text-[10px] font-semibold text-gray-600">
+                <button onclick="showView('promotion')" class="flex flex-col items-center gap-1"><div class="w-10 h-10 rounded-xl bg-rose-50 text-coral flex items-center justify-center text-base"><i class="fa-solid fa-medal"></i></div>Activity<br>Award</button>
+                <button onclick="showComingSoon('Betting rebate')" class="flex flex-col items-center gap-1"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-base"><i class="fa-solid fa-wallet"></i></div>Betting<br>rebate</button>
+                <button onclick="showView('wingo')" class="flex flex-col items-center gap-1"><div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-500 flex items-center justify-center text-base"><i class="fa-solid fa-trophy"></i></div>Super<br>Jackpot</button>
+                <button onclick="showComingSoon('First gift')" class="flex flex-col items-center gap-1"><div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-500 flex items-center justify-center text-base"><i class="fa-solid fa-gift"></i></div>First gift</button>
+            </div>
+
+            <!-- Invitation Bonus Ad -->
+            <div onclick="showView('promotion')" class="bg-white rounded-2xl overflow-hidden shadow-sm cursor-pointer">
+                <div class="bg-gradient-to-r from-[#f95959] to-[#ff9671] p-4 text-white flex items-center justify-between">
+                    <div>
+                        <span class="bg-white/25 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Promotion Ad</span>
+                        <h3 class="text-base font-black mt-1">Invitation Bonus</h3>
+                        <p class="text-[11px] opacity-95 mt-0.5">Invite 5 members to deposit ৳300 in 24h for ৳500 bonus.</p>
+                    </div>
+                    <i class="fa-solid fa-user-plus text-4xl opacity-85"></i>
+                </div>
+            </div>
+
+            <!-- Weekly Salary Ad -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+                <div class="bg-gradient-to-r from-amber-500 to-orange-500 p-4 text-white flex items-center justify-between">
+                    <div>
+                        <span class="bg-white/25 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Salary Ad</span>
+                        <h3 class="text-base font-black mt-1">Weekly Salary</h3>
+                        <p class="text-[11px] opacity-95 mt-0.5">Active agents receive weekly salary every Monday automatically.</p>
+                    </div>
+                    <i class="fa-solid fa-calendar-week text-4xl opacity-85"></i>
+                </div>
+            </div>
+
+            <!-- Monthly Salary Ad -->
+            <div class="bg-white rounded-2xl overflow-hidden shadow-sm">
+                <div class="bg-gradient-to-r from-rose-600 to-pink-500 p-4 text-white flex items-center justify-between">
+                    <div>
+                        <span class="bg-white/25 text-[9px] font-bold px-2 py-0.5 rounded-full uppercase">Salary Ad</span>
+                        <h3 class="text-base font-black mt-1">Monthly Salary</h3>
+                        <p class="text-[11px] opacity-95 mt-0.5">Qualified VIP & team leaders unlock monthly salary rewards.</p>
+                    </div>
+                    <i class="fa-solid fa-sack-dollar text-4xl opacity-85"></i>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <div onclick="showComingSoon('Gifts')" class="bg-white rounded-2xl p-3 shadow-sm cursor-pointer">
+                    <div class="h-20 rounded-xl bg-gradient-to-br from-rose-400 to-amber-300 flex items-center justify-center text-white text-3xl mb-2"><i class="fa-solid fa-envelope-open-text"></i></div>
+                    <div class="text-xs font-extrabold text-gray-800">Gifts</div>
+                    <div class="text-[10px] text-gray-500 mt-0.5">Enter the redemption code to receive gift rewards</div>
+                </div>
+                <div onclick="showComingSoon('Attendance bonus')" class="bg-white rounded-2xl p-3 shadow-sm cursor-pointer">
+                    <div class="h-20 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-200 flex items-center justify-center text-white text-3xl mb-2"><i class="fa-solid fa-calendar-check"></i></div>
+                    <div class="text-xs font-extrabold text-gray-800">Attendance bonus</div>
+                    <div class="text-[10px] text-gray-500 mt-0.5">The more consecutive days you sign in, the higher the reward</div>
+                </div>
+            </div>
+
+            <div onclick="openDepositFlow()" class="bg-gradient-to-r from-red-600 to-coral rounded-2xl p-3.5 text-white flex items-center justify-between shadow-sm cursor-pointer">
+                <div>
+                    <div class="text-xs font-black uppercase">ASIA-BET Members</div>
+                    <div class="text-sm font-extrabold mt-0.5">💰 Recharge and Get Daily Check-in Bonus 💰</div>
+                </div>
+                <i class="fa-solid fa-chevron-right"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 6. PROMOTION VIEW ================= -->
+    <section id="view-promotion" class="app-view hidden pb-24">
+        <div class="bg-white px-4 py-3 text-center border-b border-gray-100 sticky top-0 z-20"><h2 class="text-base font-extrabold">Promotion</h2></div>
+        <div class="bg-coral text-white px-4 pt-5 pb-12 text-center">
+            <div class="text-2xl font-black">৳<span id="promo-bonus">0.00</span></div>
+            <div class="inline-block bg-white text-coral text-xs font-bold px-4 py-1 rounded-full mt-1">Invitation Bonus</div>
+        </div>
+        <div class="px-3 -mt-8 space-y-3">
+            <div class="bg-white rounded-2xl p-4 shadow-md">
+                <div class="grid grid-cols-2 divide-x divide-gray-100 text-center">
+                    <div><div class="text-2xl font-black text-coral" id="inv-count">0</div><div class="text-[11px] text-gray-500">Invited Members</div></div>
+                    <div><div class="text-2xl font-black text-green-600">৳<span id="inv-total-dep">0.00</span></div><div class="text-[11px] text-gray-500">Total Deposit</div></div>
+                </div>
+                <div class="mt-3 pt-3 border-t border-gray-100 text-[11px]">
+                    <div class="flex justify-between font-bold mb-1"><span>24h ৳300 Deposits</span><span class="text-coral"><span id="inv-qual">0</span> / 5</span></div>
+                    <div class="w-full h-2.5 bg-gray-100 rounded-full overflow-hidden"><div id="inv-bar" class="h-full bg-coral" style="width:0%"></div></div>
+                </div>
+            </div>
+            <button onclick="copyInviteLink()" class="w-full bg-coral text-white font-bold py-3 rounded-full shadow">COPY INVITATION LINK</button>
+            <div onclick="copyInviteCode()" class="bg-white rounded-xl p-3.5 flex items-center justify-between shadow-sm cursor-pointer">
+                <span class="text-sm font-semibold text-gray-700">Invitation code</span>
+                <span class="text-xs font-bold text-gray-500"><span id="my-inv-code">000000</span> <i class="fa-regular fa-copy text-coral ml-1"></i></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 7. WALLET VIEW (SCREENSHOT MATCHED) ================= -->
+    <section id="view-wallet" class="app-view hidden pb-24">
+        <div class="bg-coral text-white px-4 pt-4 pb-8 text-center">
+            <div class="relative flex items-center justify-center mb-2">
+                <button onclick="showView('home')" class="absolute left-0 w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+                <h2 class="text-base font-bold">Wallet</h2>
+            </div>
+            <div class="text-3xl font-black mt-1">৳<span class="bal-val">0.00</span></div>
+            <div class="text-xs opacity-90 mb-4">Total balance</div>
+            <div class="grid grid-cols-2 gap-4">
+                <div><div class="font-bold">৳<span id="w-wd">0.00</span></div><div class="text-[10px] opacity-85">Total Withdrawal Amount</div></div>
+                <div><div class="font-bold">৳<span id="w-dep">0.00</span></div><div class="text-[10px] opacity-85">Total deposit amount</div></div>
+            </div>
+        </div>
+        <div class="px-3 -mt-4 space-y-3">
+            <div class="bg-white rounded-2xl p-4 shadow-md space-y-4">
+                <div class="grid grid-cols-2 gap-3 text-center">
+                    <div class="flex flex-col items-center">
+                        <div class="w-24 h-24 rounded-full ring-main p-1.5 flex items-center justify-center">
+                            <div class="ring-hole">98.42%</div>
+                        </div>
+                        <div class="text-sm font-black mt-2">৳<span class="bal-val">0.00</span></div>
+                        <div class="text-[11px] text-gray-500">Main wallet</div>
+                    </div>
+                    <div class="flex flex-col items-center">
+                        <div class="w-24 h-24 rounded-full ring-third p-1.5 flex items-center justify-center">
+                            <div class="ring-hole">1.58%</div>
+                        </div>
+                        <div class="text-sm font-black mt-2">৳0.00</div>
+                        <div class="text-[11px] text-gray-500">3rd party wallet</div>
+                    </div>
+                </div>
+                <button onclick="showToast('Main wallet transfer completed!')" class="w-full bg-coral text-white font-bold py-3 rounded-full text-sm shadow">Main wallet transfer</button>
+                <div class="grid grid-cols-4 gap-2 text-center text-[10px] font-semibold text-gray-600 pt-1">
+                    <button onclick="openDepositFlow()" class="flex flex-col items-center gap-1"><div class="w-10 h-10 rounded-xl bg-orange-50 text-orange-500 flex items-center justify-center text-lg"><i class="fa-solid fa-wallet"></i></div>Deposit</button>
+                    <button onclick="showView('withdraw')" class="flex flex-col items-center gap-1"><div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-500 flex items-center justify-center text-lg"><i class="fa-solid fa-credit-card"></i></div>Withdraw</button>
+                    <button onclick="openHistoryModal('deposit')" class="flex flex-col items-center gap-1"><div class="w-10 h-10 rounded-xl bg-rose-50 text-coral flex items-center justify-center text-lg"><i class="fa-solid fa-file-invoice"></i></div>Deposit history</button>
+                    <button onclick="openHistoryModal('withdraw')" class="flex flex-col items-center gap-1"><div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-500 flex items-center justify-center text-lg"><i class="fa-solid fa-clock-rotate-left"></i></div>Withdrawal history</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <div onclick="showComingSoon('ARGame')" class="bg-coral-soft rounded-xl p-4 text-white text-center shadow-sm cursor-pointer"><div class="text-lg font-black">0.00</div><div class="text-xs opacity-90">ARGame</div></div>
+                <div onclick="showComingSoon('CMD')" class="bg-white rounded-xl p-4 text-gray-700 text-center shadow-sm cursor-pointer"><div class="text-lg font-black">0.00</div><div class="text-xs text-gray-400">CMD</div></div>
+                <div onclick="showView('wingo')" class="bg-coral-soft rounded-xl p-4 text-white text-center shadow-sm cursor-pointer"><div class="text-lg font-black bal-val">0.00</div><div class="text-xs opacity-90">Lottery</div></div>
+                <div onclick="showComingSoon('SaBa')" class="bg-white rounded-xl p-4 text-gray-700 text-center shadow-sm cursor-pointer"><div class="text-lg font-black">0.00</div><div class="text-xs text-gray-400">SaBa</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 8. DEPOSIT VIEW (SCREENSHOT MATCHED) ================= -->
+    <section id="view-deposit" class="app-view hidden min-h-screen bg-[#f7f8ff] pb-24">
+        <div class="bg-white px-4 py-3.5 flex items-center justify-between border-b border-gray-100 sticky top-0 z-20">
+            <button onclick="showView('wallet')" class="w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2 class="text-base font-bold">Deposit</h2>
+            <button onclick="openHistoryModal('deposit')" class="text-xs font-semibold text-gray-600">Deposit history</button>
+        </div>
+        <div class="p-3 space-y-3">
+            <div class="bg-coral-soft rounded-2xl p-4 text-white shadow-md">
+                <div class="text-xs opacity-90 flex items-center gap-1.5"><i class="fa-solid fa-wallet"></i>Balance</div>
+                <div class="text-2xl font-black mt-0.5">৳<span class="bal-val">0.00</span></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+                <button id="dch-nagad" onclick="setDepCh('Nagad')" class="bg-coral text-white rounded-xl p-3 flex flex-col items-center gap-1 shadow-sm"><span class="text-xl font-black">N</span><span class="text-xs font-bold">Nagad</span></button>
+                <button id="dch-bkash" onclick="setDepCh('bKash')" class="bg-white text-[#e2136e] rounded-xl p-3 flex flex-col items-center gap-1 shadow-sm border border-gray-100"><span class="text-xl font-black">b</span><span class="text-xs font-bold">bKash</span></button>
+                <button id="dch-usdt" onclick="setDepCh('USDT')" class="bg-white text-emerald-600 rounded-xl p-3 flex flex-col items-center gap-1 shadow-sm border border-gray-100 relative"><span class="absolute -top-1.5 right-1 bg-red-500 text-white text-[9px] font-bold px-1.5 rounded">+2%</span><i class="fa-brands fa-gg-circle text-xl"></i><span class="text-[10px] font-bold">USDT BONUS</span></button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm space-y-2.5">
+                <div class="text-xs font-extrabold text-gray-800 flex items-center gap-1.5"><i class="fa-solid fa-credit-card text-coral"></i>Select channel</div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <button onclick="selectChannel('TTPay-NAGAD', this)" class="dep-ch-card bg-coral text-white rounded-xl p-2.5 text-left font-bold">TTPay-NAGAD<div class="text-[10px] opacity-90 font-normal">Balance: 200 - 30K</div></button>
+                    <button onclick="selectChannel('RolezpayPS-NA', this)" class="dep-ch-card bg-[#f7f8ff] text-gray-700 rounded-xl p-2.5 text-left font-bold">RolezpayPS-NA<div class="text-[10px] text-gray-400 font-normal">Balance: 300 - 25K</div></button>
+                    <button onclick="selectChannel('MCPay-PSNA', this)" class="dep-ch-card bg-[#f7f8ff] text-gray-700 rounded-xl p-2.5 text-left font-bold">MCPay-PSNA<div class="text-[10px] text-gray-400 font-normal">Balance: 100 - 2K</div></button>
+                    <button onclick="selectChannel('GOPAY-NA', this)" class="dep-ch-card bg-[#f7f8ff] text-gray-700 rounded-xl p-2.5 text-left font-bold">GOPAY-NA<div class="text-[10px] text-gray-400 font-normal">Balance: 100 - 50K</div></button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm space-y-3">
+                <div class="text-xs font-extrabold text-gray-800 flex items-center gap-1.5"><i class="fa-solid fa-wallet text-coral"></i>Deposit amount</div>
+                <div class="grid grid-cols-3 gap-2 text-xs font-bold">
+                    <button onclick="setDepAmt(500)" class="border border-gray-200 text-coral rounded-lg py-2"><span class="text-gray-400 mr-1">৳</span>500</button>
+                    <button onclick="setDepAmt(700)" class="border border-gray-200 text-coral rounded-lg py-2"><span class="text-gray-400 mr-1">৳</span>700</button>
+                    <button onclick="setDepAmt(1000)" class="border border-gray-200 text-coral rounded-lg py-2"><span class="text-gray-400 mr-1">৳</span>1K</button>
+                    <button onclick="setDepAmt(2000)" class="border border-gray-200 text-coral rounded-lg py-2"><span class="text-gray-400 mr-1">৳</span>2K</button>
+                    <button onclick="setDepAmt(3000)" class="border border-gray-200 text-coral rounded-lg py-2"><span class="text-gray-400 mr-1">৳</span>3K</button>
+                    <button onclick="setDepAmt(5000)" class="border border-gray-200 text-coral rounded-lg py-2"><span class="text-gray-400 mr-1">৳</span>5K</button>
+                    <button onclick="setDepAmt(10000)" class="border border-gray-200 text-coral rounded-lg py-2"><span class="text-gray-400 mr-1">৳</span>10K</button>
+                    <button onclick="setDepAmt(15000)" class="border border-gray-200 text-coral rounded-lg py-2"><span class="text-gray-400 mr-1">৳</span>15K</button>
+                    <button onclick="setDepAmt(20000)" class="border border-gray-200 text-coral rounded-lg py-2"><span class="text-gray-400 mr-1">৳</span>20K</button>
+                </div>
+                <div class="flex items-center bg-[#f7f8ff] rounded-xl px-3 py-2 border border-gray-200">
+                    <span class="text-coral font-black mr-2">৳</span>
+                    <input id="dep-amt" type="number" value="500" min="100" placeholder="৳200.00 - ৳30,000.00" class="flex-1 bg-transparent text-sm font-bold outline-none">
+                    <button onclick="document.getElementById('dep-amt').value=''" class="text-gray-400"><i class="fa-regular fa-circle-xmark"></i></button>
+                </div>
+                <div class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                    <span class="font-bold text-gray-700">Send Money: <span id="dep-send-num">01330113665</span></span>
+                    <button onclick="copyRealDepositNumber()" class="bg-[#0b6b43] text-white font-bold px-2.5 py-1 rounded-lg">Copy</button>
+                </div>
+                <input id="dep-trx" type="text" placeholder="Transaction ID (TrxID)" class="w-full border border-red-200 rounded-xl px-3.5 py-2.5 text-sm font-bold uppercase outline-none">
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm text-[11px] text-gray-600 space-y-1.5">
+                <div class="text-xs font-extrabold text-gray-800 mb-1"><i class="fa-solid fa-book text-coral mr-1"></i>Recharge instructions</div>
+                <p>• If the transfer time is up, please fill out the deposit form again.</p>
+                <p>• The transfer amount must match the order you created.</p>
+                <p>• Do not cancel the deposit order after the money has been transferred.</p>
+            </div>
+        </div>
+
+        <div class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-gray-100 px-4 py-2.5 flex items-center justify-between z-30">
+            <div class="text-[11px] leading-tight">
+                <div class="text-gray-500">Recharge Method · <span id="dep-method-lbl" class="font-bold text-gray-800">Nagad</span></div>
+                <div class="font-bold text-gray-800">Channel · <span id="dep-channel-lbl">TTPay-NAGAD</span></div>
+            </div>
+            <button onclick="submitDeposit()" class="bg-coral text-white font-bold px-7 py-2.5 rounded-xl text-sm shadow">Deposit</button>
+        </div>
+    </section>
+
+    <!-- ================= 9. WITHDRAW VIEW (SCREENSHOT MATCHED) ================= -->
+    <section id="view-withdraw" class="app-view hidden pb-12">
+        <div class="bg-white px-4 py-3.5 flex items-center justify-between border-b border-gray-100 sticky top-0 z-20">
+            <button onclick="showView('wallet')" class="w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-chevron-left"></i></button>
+            <h2 class="text-base font-bold">Withdraw</h2>
+            <button onclick="openHistoryModal('withdraw')" class="text-xs text-gray-600 font-semibold">Withdrawal history</button>
+        </div>
+        <div class="p-3 space-y-3">
+            <div class="bg-coral-soft rounded-2xl p-4 text-white shadow-md">
+                <div class="text-xs opacity-90 flex items-center gap-1.5"><i class="fa-solid fa-wallet"></i>Available balance</div>
+                <div class="text-2xl font-black mt-1">৳<span class="bal-val">0.00</span></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button id="wdt-ewallet" onclick="setWdTab('E-Wallet')" class="bg-coral text-white rounded-xl py-3 flex flex-col items-center gap-1 shadow-sm"><i class="fa-solid fa-wallet text-xl"></i><span class="text-xs font-bold">E-Wallet</span></button>
+                <button id="wdt-usdt" onclick="setWdTab('USDT')" class="bg-white text-emerald-600 rounded-xl py-3 flex flex-col items-center gap-1 shadow-sm border border-gray-100"><i class="fa-brands fa-gg-circle text-xl"></i><span class="text-xs font-bold">USDT</span></button>
+            </div>
+
+            <!-- Select bKash / Nagad & Enter User's Own Number -->
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm space-y-2.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-extrabold text-gray-800"><i class="fa-solid fa-mobile-screen-button text-coral mr-1"></i>Wallet & Number</span>
+                    <button id="wd-edit-btn" onclick="unlockWithdrawWallet()" class="hidden text-[11px] font-bold text-coral">Change</button>
+                </div>
+                <div id="wd-setup-box" class="space-y-2">
+                    <select id="wd-wallet-type" class="w-full bg-[#f7f8ff] rounded-xl px-3 py-2.5 text-sm font-bold outline-none">
+                        <option value="bKash">bKash</option>
+                        <option value="Nagad">Nagad</option>
+                    </select>
+                    <input id="wd-wallet-num" type="tel" maxlength="11" placeholder="Enter your bKash/Nagad number (01XXXXXXXXX)" class="w-full bg-[#f7f8ff] rounded-xl px-4 py-2.5 text-sm font-bold outline-none">
+                    <button onclick="saveWithdrawWallet()" class="w-full bg-gray-900 text-white font-bold py-2.5 rounded-xl text-xs">Save Wallet</button>
+                </div>
+                <div id="wd-saved-box" class="hidden bg-[#f7f8ff] rounded-xl p-3 flex items-center justify-between">
+                    <div>
+                        <div class="text-xs font-black text-coral uppercase" id="wd-saved-type">BKASH</div>
+                        <div class="text-sm font-bold text-gray-800" id="wd-saved-num">013****665</div>
+                    </div>
+                    <i class="fa-solid fa-chevron-right text-gray-400"></i>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm space-y-3">
+                <div class="text-xs font-extrabold text-gray-800"><i class="fa-solid fa-wallet text-coral mr-1"></i>Withdrawal Amount</div>
+                <div class="grid grid-cols-4 gap-2 text-xs font-bold">
+                    <button onclick="setWdAmt(100)" class="border border-gray-200 text-coral rounded-lg py-2">100</button>
+                    <button onclick="setWdAmt(500)" class="border border-gray-200 text-coral rounded-lg py-2">500</button>
+                    <button onclick="setWdAmt(2000)" class="border border-gray-200 text-coral rounded-lg py-2">2K</button>
+                    <button onclick="setWdAmt(5000)" class="border border-gray-200 text-coral rounded-lg py-2">5K</button>
+                    <button onclick="setWdAmt(10000)" class="border border-gray-200 text-coral rounded-lg py-2">10K</button>
+                    <button onclick="setWdAmt(15000)" class="border border-gray-200 text-coral rounded-lg py-2">15K</button>
+                    <button onclick="setWdAmt(20000)" class="border border-gray-200 text-coral rounded-lg py-2">20K</button>
+                    <button onclick="setWdAmt(25000)" class="border border-gray-200 text-coral rounded-lg py-2">25K</button>
+                </div>
+                <div class="flex items-center bg-[#f7f8ff] rounded-xl px-3 py-2.5 border border-gray-200">
+                    <span class="text-coral font-black mr-2">৳</span>
+                    <input id="wd-amt" type="number" oninput="updateWdReceive()" placeholder="0" class="flex-1 bg-transparent text-sm font-bold text-coral outline-none">
+                </div>
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-coral font-semibold">Withdrawable balance ৳<span class="bal-val">0.00</span></span>
+                    <button onclick="setWdAll()" class="border border-coral text-coral font-bold px-3 py-0.5 rounded">All</button>
+                </div>
+                <div class="flex items-center justify-between text-xs text-gray-500">
+                    <span>Withdrawal amount received</span>
+                    <span class="text-coral font-extrabold">৳<span id="wd-recv">0.00</span></span>
+                </div>
+                <button onclick="submitWithdraw()" class="w-full bg-coral text-white font-bold py-3 rounded-full shadow">Withdraw</button>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm text-[11px] text-gray-600 space-y-1.5">
+                <p>• Need to bet ৳0.00 to be able to withdraw</p>
+                <p>• Withdraw time 00:00-23:55</p>
+                <p>• Daily Remaining Withdrawal Times: 3</p>
+                <p>• Withdrawal amount range: ৳100.00 - ৳25,000.00</p>
+                <p>• Please check your registered wallet number before making a withdrawal.</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm">
+                <div class="text-sm font-extrabold mb-2"><i class="fa-solid fa-file-lines text-coral mr-1.5"></i>Withdrawal history</div>
+                <div id="wd-inline-hist" class="text-center text-xs text-gray-400 py-4">No data</div>
+                <button onclick="openHistoryModal('withdraw')" class="w-full border border-coral text-coral font-bold py-2.5 rounded-full text-xs">All history</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 10. ACCOUNT VIEW ================= -->
+    <section id="view-account" class="app-view hidden pb-24">
+        <div class="bg-coral text-white px-4 pt-6 pb-14 rounded-b-3xl">
+            <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-full bg-white/25 border-2 border-white flex items-center justify-center text-2xl"><i class="fa-solid fa-user"></i></div>
+                <div>
+                    <div class="flex items-center gap-2"><span id="acc-name" class="font-bold text-base">MEMBERNNGCABVG</span><span class="bg-gray-200 text-gray-700 text-[9px] font-black px-2 py-0.5 rounded-full">VIP0</span></div>
+                    <div class="inline-flex items-center gap-1.5 bg-amber-400 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mt-1">UID | <span id="acc-uid">1214325</span></div>
+                    <div class="text-[10px] opacity-90 mt-1">Last login: 2027-01-01 16:07:01</div>
+                </div>
+            </div>
+        </div>
+        <div class="px-3 -mt-9 space-y-3">
+            <div class="bg-white rounded-2xl p-4 shadow-md">
+                <div class="text-xs text-gray-500">Total balance</div>
+                <div class="text-2xl font-black mt-0.5 mb-3">৳<span class="bal-val">0.00</span></div>
+                <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-medium text-gray-700">
+                    <button onclick="showView('wallet')" class="flex flex-col items-center gap-1"><i class="fa-solid fa-wallet text-red-400 text-xl"></i>Wallet</button>
+                    <button onclick="openDepositFlow()" class="flex flex-col items-center gap-1"><i class="fa-solid fa-circle-arrow-down text-orange-400 text-xl"></i>Deposit</button>
+                    <button onclick="showView('withdraw')" class="flex flex-col items-center gap-1"><i class="fa-solid fa-credit-card text-blue-400 text-xl"></i>Withdraw</button>
+                    <button onclick="showComingSoon('VIP')" class="flex flex-col items-center gap-1"><i class="fa-solid fa-gem text-emerald-400 text-xl"></i>VIP</button>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3.5 shadow-sm flex items-center justify-between" onclick="showComingSoon('Safe')">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-500 flex items-center justify-center text-lg"><i class="fa-solid fa-vault"></i></div>
+                    <div><div class="text-sm font-bold">Safe</div><div class="text-[10px] text-gray-400">Half-hour interest rate 0.0%, earnings calculated once every 30 minutes</div></div>
+                </div>
+                <div class="text-xs font-bold text-amber-500">৳0.00 <i class="fa-solid fa-chevron-right text-gray-300 ml-1"></i></div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+                <button onclick="showView('wingo')" class="bg-white rounded-xl p-3 shadow-sm flex items-center gap-2.5 text-left"><i class="fa-solid fa-file-lines text-blue-500 text-xl"></i><div><div class="text-xs font-bold">Game History</div><div class="text-[9px] text-gray-400">My game history</div></div></button>
+                <button onclick="openHistoryModal('deposit')" class="bg-white rounded-xl p-3 shadow-sm flex items-center gap-2.5 text-left"><i class="fa-solid fa-right-left text-emerald-500 text-xl"></i><div><div class="text-xs font-bold">Transaction</div><div class="text-[9px] text-gray-400">My transaction history</div></div></button>
+                <button onclick="openHistoryModal('deposit')" class="bg-white rounded-xl p-3 shadow-sm flex items-center gap-2.5 text-left"><i class="fa-solid fa-bookmark text-rose-400 text-xl"></i><div><div class="text-xs font-bold">Deposit</div><div class="text-[9px] text-gray-400">My deposit history</div></div></button>
+                <button onclick="openHistoryModal('withdraw')" class="bg-white rounded-xl p-3 shadow-sm flex items-center gap-2.5 text-left"><i class="fa-solid fa-wallet text-amber-500 text-xl"></i><div><div class="text-xs font-bold">Withdraw</div><div class="text-[9px] text-gray-400">My withdraw history</div></div></button>
+            </div>
+
+            <div class="bg-white rounded-2xl divide-y divide-gray-100 shadow-sm text-sm">
+                <button onclick="showComingSoon('Notification')" class="w-full px-4 py-3.5 flex items-center justify-between"><span><i class="fa-regular fa-envelope text-rose-400 mr-3"></i>Notification</span><i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i></button>
+                <button onclick="showComingSoon('Gifts')" class="w-full px-4 py-3.5 flex items-center justify-between"><span><i class="fa-solid fa-gift text-rose-400 mr-3"></i>Gifts</span><i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i></button>
+                <button onclick="showComingSoon('My Top-Up Coupons')" class="w-full px-4 py-3.5 flex items-center justify-between"><span><i class="fa-solid fa-ticket text-rose-400 mr-3"></i>My Top-Up Coupons</span><i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i></button>
+                <button onclick="showComingSoon('Game statistics')" class="w-full px-4 py-3.5 flex items-center justify-between"><span><i class="fa-solid fa-chart-simple text-rose-400 mr-3"></i>Game statistics</span><i class="fa-solid fa-chevron-right text-gray-300 text-xs"></i></button>
+                <div class="w-full px-4 py-3.5 flex items-center justify-between"><span><i class="fa-solid fa-globe text-rose-400 mr-3"></i>Language</span><span class="text-xs font-bold text-gray-700">English</span></div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-4 shadow-sm">
+                <div class="text-sm font-bold mb-3">Service center</div>
+                <div class="grid grid-cols-3 gap-3 text-center text-[11px] text-gray-600">
+                    <button onclick="showComingSoon('Settings')" class="flex flex-col items-center gap-1"><i class="fa-solid fa-gear text-rose-400 text-xl"></i>Settings</button>
+                    <button onclick="showComingSoon('Feedback')" class="flex flex-col items-center gap-1"><i class="fa-regular fa-clipboard text-rose-400 text-xl"></i>Feedback</button>
+                    <button onclick="showComingSoon('Announcement')" class="flex flex-col items-center gap-1"><i class="fa-solid fa-bullhorn text-rose-400 text-xl"></i>Announcement</button>
+                    <button onclick="showComingSoon('Customer Service')" class="flex flex-col items-center gap-1"><i class="fa-solid fa-headset text-rose-400 text-xl"></i>Customer Service</button>
+                    <button onclick="showComingSoon('Beginner Guide')" class="flex flex-col items-center gap-1"><i class="fa-solid fa-book-open text-rose-400 text-xl"></i>Beginner's Guide</button>
+                    <button onclick="showComingSoon('About us')" class="flex flex-col items-center gap-1"><i class="fa-solid fa-cube text-rose-400 text-xl"></i>About us</button>
+                </div>
+            </div>
+
+            <button onclick="handleLogout()" class="w-full bg-white border border-coral text-coral font-bold py-3 rounded-full"><i class="fa-solid fa-power-off mr-1"></i>Log out</button>
+        </div>
+    </section>
+
+    <!-- Bottom Nav -->
+    <nav id="bottom-nav" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[430px] bg-white border-t border-gray-100 h-16 px-2 grid grid-cols-5 items-center z-40">
+        <button onclick="showView('home')" data-nav="home" class="nav-btn flex flex-col items-center gap-0.5 text-coral"><i class="fa-solid fa-house text-lg"></i><span class="text-[10px] font-semibold">Home</span></button>
+        <button onclick="showView('activity')" data-nav="activity" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400"><i class="fa-solid fa-bag-shopping text-lg"></i><span class="text-[10px] font-semibold">Activity</span></button>
+        <button onclick="showView('promotion')" data-nav="promotion" class="nav-btn flex flex-col items-center text-gray-400"><div class="nav-diamond text-white text-xl"><i class="fa-regular fa-gem"></i></div><span class="text-[10px] font-semibold mt-0.5">Promotion</span></button>
+        <button onclick="showView('wallet')" data-nav="wallet" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400"><i class="fa-solid fa-wallet text-lg"></i><span class="text-[10px] font-semibold">Wallet</span></button>
+        <button onclick="showView('account')" data-nav="account" class="nav-btn flex flex-col items-center gap-0.5 text-gray-400"><i class="fa-regular fa-circle-user text-lg"></i><span class="text-[10px] font-semibold">Account</span></button>
+    </nav>
+
+    <!-- Draw Overlay -->
+    <div id="wg-draw-overlay" class="hidden fixed inset-0 z-[125] bg-black/55 flex items-center justify-center gap-4">
+        <div id="draw-card-1" class="draw-card">0</div>
+        <div id="draw-card-2" class="draw-card">0</div>
+    </div>
+
+    <!-- WinGo Bet Modal (Screenshot Matched) -->
+    <div id="modal-wg-bet" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end justify-center">
+        <div class="bg-white w-full max-w-[430px] rounded-t-3xl overflow-hidden">
+            <div id="wg-bet-head" class="bet-notch bg-[#ffa82e] text-white p-4 text-center font-bold">
+                <div class="text-sm font-extrabold">WinGo 30sec</div>
+                <div class="mt-1.5 bg-white text-gray-900 rounded-lg py-1.5 px-4 inline-block text-sm font-black">Select <span id="wg-bet-sel">Big</span></div>
+            </div>
+            <div class="p-4 pt-6 space-y-3">
+                <div class="flex items-center justify-between text-sm font-semibold">
+                    <span>Balance</span>
+                    <div class="flex gap-1.5">
+                        <button onclick="setWgBase(1,this)" class="wg-base-btn bg-[#ffa82e] text-white px-2.5 py-1 rounded text-xs font-bold">1</button>
+                        <button onclick="setWgBase(10,this)" class="wg-base-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold">10</button>
+                        <button onclick="setWgBase(100,this)" class="wg-base-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold">100</button>
+                        <button onclick="setWgBase(1000,this)" class="wg-base-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold">1000</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between text-sm font-semibold">
+                    <span>Quantity</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="adjustWgQty(-1)" class="w-8 h-8 rounded bg-[#ffa82e] text-white font-bold">-</button>
+                        <input id="wg-bet-qty" type="number" value="1" min="1" oninput="updateBetTotalLabel()" class="w-16 text-center bg-gray-100 rounded py-1 font-bold">
+                        <button onclick="adjustWgQty(1)" class="w-8 h-8 rounded bg-[#ffa82e] text-white font-bold">+</button>
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button onclick="setModalMult(1,this)" class="m-mult-btn bg-[#ffa82e] text-white px-2.5 py-1 rounded text-xs font-bold">X1</button>
+                    <button onclick="setModalMult(5,this)" class="m-mult-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold">X5</button>
+                    <button onclick="setModalMult(10,this)" class="m-mult-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold">X10</button>
+                    <button onclick="setModalMult(20,this)" class="m-mult-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold">X20</button>
+                    <button onclick="setModalMult(50,this)" class="m-mult-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold">X50</button>
+                    <button onclick="setModalMult(100,this)" class="m-mult-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold">X100</button>
+                </div>
+                <label class="flex items-center gap-2 text-xs text-gray-600"><input id="wg-agree" type="checkbox" checked class="accent-[#f95959]"> <span>I agree <span class="text-coral">《Pre-sale rules》</span></span></label>
+                <div class="grid grid-cols-3 pt-2 rounded-xl overflow-hidden">
+                    <button onclick="document.getElementById('modal-wg-bet').classList.add('hidden')" class="bg-gray-100 text-gray-600 font-bold py-3 text-sm">Cancel</button>
+                    <button id="wg-total-btn" onclick="confirmWgBet()" class="col-span-2 bg-[#ffa82e] text-white font-bold py-3 text-sm">Total amount ৳1.00</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="modal-hist" class="hidden fixed inset-0 z-50 bg-black/60 flex items-end justify-center">
+        <div class="bg-white w-full max-w-[430px] rounded-t-3xl p-5 max-h-[75vh] overflow-y-auto">
+            <div class="flex justify-between items-center mb-3"><h3 id="hist-title" class="font-extrabold text-base">History</h3><button onclick="document.getElementById('modal-hist').classList.add('hidden')" class="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div>
+            <div id="hist-list" class="space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- Post-Registration Promo Modals -->
+    <div id="modal-promo-1" class="hidden fixed inset-0 z-[130] bg-black/70 flex items-center justify-center p-5">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-[350px] text-center relative shadow-2xl">
+            <button onclick="closePromo1()" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-gray-100 text-gray-700 font-bold">✕</button>
+            <div class="text-4xl mb-2">🎉</div>
+            <h3 class="text-base font-black text-gray-900">Welcome Bonus!</h3>
+            <p class="text-sm text-gray-700 mt-2 font-semibold">50 Taka has been added to your account as a welcome bonus.</p>
+            <button onclick="closePromo1()" class="mt-5 w-full bg-coral text-white font-bold py-2.5 rounded-full text-sm">Close</button>
+        </div>
+    </div>
+
+    <div id="modal-promo-2" class="hidden fixed inset-0 z-[130] bg-black/70 flex items-center justify-center p-5">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-[350px] text-center relative shadow-2xl">
+            <button onclick="document.getElementById('modal-promo-2').classList.add('hidden')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-gray-100 text-gray-700 font-bold">✕</button>
+            <div class="text-4xl mb-2">🚀</div>
+            <h3 class="text-base font-black text-coral">Invitation Offer</h3>
+            <p class="text-sm text-gray-700 mt-2 font-semibold">Invite 5 members within 24 hours to get a 500 Taka welcome bonus in your account.</p>
+            <button onclick="document.getElementById('modal-promo-2').classList.add('hidden')" class="mt-5 w-full bg-coral text-white font-bold py-2.5 rounded-full text-sm">Close</button>
+        </div>
+    </div>
+
+    <!-- Congratulations Win Popup -->
+    <div id="modal-win" class="hidden fixed inset-0 z-[135] bg-black/70 flex items-center justify-center p-5">
+        <div class="bg-white rounded-3xl p-6 w-full max-w-[350px] text-center relative shadow-2xl">
+            <button onclick="document.getElementById('modal-win').classList.add('hidden')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-gray-100 text-gray-700 font-bold">✕</button>
+            <div class="text-5xl mb-2">👏🏆</div>
+            <h3 class="text-xl font-black text-green-600">Congratulations!</h3>
+            <p class="text-xs text-gray-500 mt-1">You won in WinGo 30sec market</p>
+            <div class="text-3xl font-black text-coral my-3">৳<span id="win-amt-text">0.00</span></div>
+            <button onclick="document.getElementById('modal-win').classList.add('hidden')" class="w-full bg-[#18b660] text-white font-bold py-2.5 rounded-full text-sm">Collect</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const REAL_SEND_MONEY_NUMBER = '01330113665';
+    const WIN_RATE = 0.30;
+
+    let balance = parseFloat(localStorage.getItem('ab_bal') || '0.00');
+    let totalDep = parseFloat(localStorage.getItem('ab_dep_tot') || '0.00');
+    let totalWd = parseFloat(localStorage.getItem('ab_wd_tot') || '0.00');
+    let totalBonus = parseFloat(localStorage.getItem('ab_bonus_tot') || '0.00');
+    let users = JSON.parse(localStorage.getItem('ab_users') || '[]');
+    let deposits = JSON.parse(localStorage.getItem('ab_deps') || '[]');
+    let withdraws = JSON.parse(localStorage.getItem('ab_wds') || '[]');
+    let referrals = JSON.parse(localStorage.getItem('ab_refs') || '[]');
+    let wdWallet = JSON.parse(localStorage.getItem('ab_wd_wallet') || 'null');
+    let invBonus500Claimed = localStorage.getItem('ab_inv500') === 'true';
+    let currentUser = JSON.parse(localStorage.getItem('ab_user') || 'null');
+    let depChannel = 'Nagad';
+    let depGateway = 'TTPay-NAGAD';
+    let wdTab = 'E-Wallet';
+
+    let wgTimeLeft = 30, wgPeriod = 20270101100051192, wgMult = 1, wgBase = 1, wgActiveSel = null, wgPage = 1;
+    let wgPending = [], wgMyHistory = [];
+    let wgHistory = [
+        { p: '20270101100051191', n: 6 }, { p: '20270101100051190', n: 2 }, { p: '20270101100051189', n: 6 },
+        { p: '20270101100051188', n: 5 }, { p: '20270101100051187', n: 2 }, { p: '20270101100051186', n: 6 },
+        { p: '20270101100051185', n: 5 }, { p: '20270101100051184', n: 4 }, { p: '20270101100051183', n: 3 },
+        { p: '20270101100051182', n: 3 }
+    ];
+
+    window.onload = function() {
+        const ref = new URLSearchParams(window.location.search).get('ref');
+        if (ref) document.getElementById('reg-invite').value = ref;
+        renderWgBalls(); renderWgHistory(); renderWgMyHistory();
+        syncWalletUI(); renderInlineWithdrawHist(); updateUI();
+        showView(currentUser ? 'home' : 'login');
+        setInterval(tickWingo30, 1000);
+    };
+
+    function playWinApplauseSound() {
+        try {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            const ctx = new AudioCtx();
+            const now = ctx.currentTime;
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(freq, now + i * 0.11);
+                gain.gain.setValueAtTime(0.16, now + i * 0.11);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.35);
+                osc.connect(gain); gain.connect(ctx.destination);
+                osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.38);
+            });
+            const dur = 1.6;
+            const buf = ctx.createBuffer(1, ctx.sampleRate * dur, ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < data.length; i++) {
+                const env = Math.pow(Math.abs(Math.sin(i * 0.045)), 3) * Math.exp(-i / (ctx.sampleRate * 1.1));
+                data[i] = (Math.random() * 2 - 1) * env * 0.35;
+            }
+            const noise = ctx.createBufferSource();
+            noise.buffer = buf;
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass'; filter.frequency.value = 1800;
+            const nGain = ctx.createGain(); nGain.gain.value = 0.55;
+            noise.connect(filter); filter.connect(nGain); nGain.connect(ctx.destination);
+            noise.start(now + 0.2);
+            if ('speechSynthesis' in window) {
+                const u = new SpeechSynthesisUtterance('Congratulations!');
+                u.lang = 'en-US'; u.rate = 1.05;
+                window.speechSynthesis.speak(u);
+            }
+        } catch (_) {}
+    }
+
+    function showView(name) {
+        const noNav = ['login','register','wingo','deposit','withdraw'].includes(name);
+        document.querySelectorAll('.app-view').forEach(s => s.classList.add('hidden'));
+        document.getElementById('view-' + name)?.classList.remove('hidden');
+        document.getElementById('bottom-nav').classList.toggle('hidden', noNav);
+        document.querySelectorAll('.nav-btn').forEach(b => {
+            const on = b.dataset.nav === name;
+            b.classList.toggle('text-coral', on); b.classList.toggle('text-gray-400', !on);
+        });
+        window.scrollTo(0,0);
+    }
+
+    function showComingSoon(label) { showToast(`${label} - Coming Soon`, 'info'); }
+    function maskPhoneHint(inputId, hintId) {
+        const v = document.getElementById(inputId).value.replace(/\D/g,'');
+        document.getElementById(hintId).innerText = v.length >= 2 ? `${v.slice(0,2)}${'*'.repeat(Math.max(0, v.length-2))}` : '01*******';
+    }
+    function togglePass(id, btn) {
+        const el = document.getElementById(id);
+        el.type = el.type === 'password' ? 'text' : 'password';
+        btn.querySelector('i').className = el.type === 'password' ? 'fa-regular fa-eye-slash' : 'fa-regular fa-eye';
+    }
+
+    function handleRegister(e) {
+        e.preventDefault();
+        const phone = document.getElementById('reg-phone').value.trim();
+        const pass = document.getElementById('reg-pass').value;
+        const confirm = document.getElementById('reg-confirm').value;
+        const invite = document.getElementById('reg-invite').value.trim();
+        if (!/^01\d{9}$/.test(phone)) return showToast('Invalid 01******* number', 'err');
+        if (pass !== confirm) return showToast('Passwords do not match', 'err');
+        if (!invite) return showToast('Invitation code is required', 'err');
+        if (users.some(u => u.phone === phone)) return showToast('Account already exists', 'err');
+        const u = { phone, pass, name: 'MEMBER' + phone.slice(-5), uid: Math.floor(1000000 + Math.random()*9000000), code: 'AB' + phone.slice(-6) };
+        users.push(u); localStorage.setItem('ab_users', JSON.stringify(users));
+        currentUser = u; localStorage.setItem('ab_user', JSON.stringify(u));
+        balance += 50; totalBonus += 50;
+        updateUI(); showView('home');
+        document.getElementById('modal-promo-1').classList.remove('hidden');
+    }
+    function closePromo1() {
+        document.getElementById('modal-promo-1').classList.add('hidden');
+        document.getElementById('modal-promo-2').classList.remove('hidden');
+    }
+    function handleLogin(e) {
+        e.preventDefault();
+        const phone = document.getElementById('login-phone').value.trim();
+        const pass = document.getElementById('login-pass').value;
+        const confirm = document.getElementById('login-confirm').value;
+        if (!/^01\d{9}$/.test(phone)) return showToast('Invalid 01******* number', 'err');
+        if (pass !== confirm) return showToast('Passwords do not match', 'err');
+        const found = users.find(u => u.phone === phone && u.pass === pass);
+        if (!found) return showToast('Invalid credentials', 'err');
+        currentUser = found; localStorage.setItem('ab_user', JSON.stringify(found));
+        updateUI(); showView('home'); showToast('Login successful!');
+    }
+    function handleLogout() { currentUser = null; localStorage.removeItem('ab_user'); showView('login'); }
+
+    function openDepositFlow() { showView('deposit'); }
+    function setDepCh(ch) {
+        depChannel = ch;
+        document.getElementById('dep-method-lbl').innerText = ch;
+        document.getElementById('dch-nagad').className = ch==='Nagad' ? 'bg-coral text-white rounded-xl p-3 flex flex-col items-center gap-1 shadow-sm' : 'bg-white text-[#ed1c24] rounded-xl p-3 flex flex-col items-center gap-1 shadow-sm border border-gray-100';
+        document.getElementById('dch-bkash').className = ch==='bKash' ? 'bg-coral text-white rounded-xl p-3 flex flex-col items-center gap-1 shadow-sm' : 'bg-white text-[#e2136e] rounded-xl p-3 flex flex-col items-center gap-1 shadow-sm border border-gray-100';
+        document.getElementById('dch-usdt').className = ch==='USDT' ? 'bg-coral text-white rounded-xl p-3 flex flex-col items-center gap-1 shadow-sm relative' : 'bg-white text-emerald-600 rounded-xl p-3 flex flex-col items-center gap-1 shadow-sm border border-gray-100 relative';
+    }
+    function selectChannel(name, btn) {
+        depGateway = name;
+        document.getElementById('dep-channel-lbl').innerText = name;
+        document.querySelectorAll('.dep-ch-card').forEach(b => { b.className = 'dep-ch-card bg-[#f7f8ff] text-gray-700 rounded-xl p-2.5 text-left font-bold'; b.querySelector('div').className = 'text-[10px] text-gray-400 font-normal'; });
+        btn.className = 'dep-ch-card bg-coral text-white rounded-xl p-2.5 text-left font-bold';
+        btn.querySelector('div').className = 'text-[10px] opacity-90 font-normal';
+    }
+    function setDepAmt(v) { document.getElementById('dep-amt').value = v; }
+    function copyRealDepositNumber() { navigator.clipboard?.writeText(REAL_SEND_MONEY_NUMBER).catch(()=>{}); showToast('01330113665 copied!'); }
+    function submitDeposit() {
+        const amt = parseFloat(document.getElementById('dep-amt').value) || 0;
+        const trx = document.getElementById('dep-trx').value.trim().toUpperCase();
+        if (amt < 100) return showToast('Minimum deposit ৳100', 'err');
+        if (!trx) return showToast('Enter Transaction ID', 'err');
+        deposits.unshift({ channel: `${depChannel} (${depGateway})`, amt, trx, status: 'Pending', time: new Date().toLocaleString() });
+        localStorage.setItem('ab_deps', JSON.stringify(deposits));
+        document.getElementById('dep-trx').value = '';
+        updateUI();
+        showToast('Deposit request submitted (Pending)');
+    }
+
+    function setWdTab(t) {
+        wdTab = t;
+        document.getElementById('wdt-ewallet').className = t==='E-Wallet' ? 'bg-coral text-white rounded-xl py-3 flex flex-col items-center gap-1 shadow-sm' : 'bg-white text-gray-600 rounded-xl py-3 flex flex-col items-center gap-1 shadow-sm border border-gray-100';
+        document.getElementById('wdt-usdt').className = t==='USDT' ? 'bg-coral text-white rounded-xl py-3 flex flex-col items-center gap-1 shadow-sm' : 'bg-white text-emerald-600 rounded-xl py-3 flex flex-col items-center gap-1 shadow-sm border border-gray-100';
+    }
+    function saveWithdrawWallet() {
+        const type = document.getElementById('wd-wallet-type').value;
+        const num = document.getElementById('wd-wallet-num').value.trim();
+        if (!/^01\d{9}$/.test(num)) return showToast('Enter valid 01XXXXXXXXX number', 'err');
+        wdWallet = { type, num }; localStorage.setItem('ab_wd_wallet', JSON.stringify(wdWallet));
+        syncWalletUI(); showToast('Wallet saved!');
+    }
+    function unlockWithdrawWallet() {
+        document.getElementById('wd-setup-box').classList.remove('hidden');
+        document.getElementById('wd-saved-box').classList.add('hidden');
+        document.getElementById('wd-edit-btn').classList.add('hidden');
+    }
+    function syncWalletUI() {
+        if (wdWallet) {
+            document.getElementById('wd-setup-box').classList.add('hidden');
+            document.getElementById('wd-saved-box').classList.remove('hidden');
+            document.getElementById('wd-edit-btn').classList.remove('hidden');
+            document.getElementById('wd-saved-type').innerText = wdWallet.type;
+            document.getElementById('wd-saved-num').innerText = `${wdWallet.num.slice(0,3)}****${wdWallet.num.slice(-3)}`;
+        }
+    }
+    function setWdAmt(v) { document.getElementById('wd-amt').value = v; updateWdReceive(); }
+    function setWdAll() { document.getElementById('wd-amt').value = Math.floor(balance); updateWdReceive(); }
+    function updateWdReceive() {
+        const amt = parseFloat(document.getElementById('wd-amt').value) || 0;
+        document.getElementById('wd-recv').innerText = amt.toFixed(2);
+    }
+    function submitWithdraw() {
+        if (!wdWallet) return showToast('Select bKash/Nagad and save your number first', 'err');
+        const amt = parseFloat(document.getElementById('wd-amt').value) || 0;
+        if (amt < 100 || amt > 25000) return showToast('Range: ৳100 - ৳25,000', 'err');
+        if (amt > balance) return showToast('Insufficient balance', 'err');
+        balance -= amt; totalWd += amt;
+        withdraws.unshift({ type: `${wdTab} • ${wdWallet.type}`, num: wdWallet.num, amt, status: 'Pending', time: new Date().toLocaleString() });
+        localStorage.setItem('ab_wds', JSON.stringify(withdraws));
+        document.getElementById('wd-amt').value = ''; updateWdReceive();
+        renderInlineWithdrawHist(); updateUI(); showToast('Withdrawal request submitted!');
+    }
+    function renderInlineWithdrawHist() {
+        const box = document.getElementById('wd-inline-hist');
+        if (!withdraws.length) return box.innerHTML = 'No data';
+        box.innerHTML = withdraws.slice(0,3).map(w => `<div class="flex justify-between text-left py-1.5 border-b border-gray-100"><div><div class="font-bold text-gray-800">${w.type} • ${w.num}</div><div class="text-[10px] text-gray-400">${w.time}</div></div><div class="text-right"><div class="font-bold text-coral">৳${w.amt}</div><div class="text-[10px] text-amber-600">${w.status}</div></div></div>`).join('');
+    }
+
+    function openHistoryModal(kind) {
+        document.getElementById('hist-title').innerText = kind === 'deposit' ? 'Deposit history' : 'Withdrawal history';
+        const rows = kind === 'deposit' ? deposits : withdraws;
+        document.getElementById('hist-list').innerHTML = rows.length ? rows.map(r => `
+            <div class="bg-[#f7f8ff] rounded-xl p-3 text-xs border border-gray-100">
+                <div class="flex justify-between font-bold"><span>${r.channel || r.type} • ৳${r.amt}</span><span class="text-amber-600">${r.status}</span></div>
+                ${r.num ? `<div class="text-gray-600 mt-0.5">Number: ${r.num}</div>` : ''}
+                ${r.trx ? `<div class="text-gray-600 mt-0.5">TrxID: ${r.trx}</div>` : ''}
+                <div class="text-[10px] text-gray-400">${r.time}</div>
+            </div>`).join('') : '<div class="text-center text-xs text-gray-400 py-6">No records yet.</div>';
+        document.getElementById('modal-hist').classList.remove('hidden');
+    }
+
+    function copyInviteCode() { navigator.clipboard?.writeText(currentUser?.code || 'AB000000').catch(()=>{}); showToast('Invitation code copied!'); }
+    function copyInviteLink() {
+        const link = `${location.origin}${location.pathname}?ref=${currentUser?.code || 'AB000000'}`;
+        navigator.clipboard?.writeText(link).catch(()=>{}); showToast('Invitation link copied!');
+    }
+
+    function ballCls(n) { return n===0?'wg-vr':n===5?'wg-vg':[1,3,7,9].includes(n)?'wg-green':'wg-red'; }
+    function renderWgBalls() { document.getElementById('wg-balls-grid').innerHTML = [0,1,2,3,4,5,6,7,8,9].map(n => `<div onclick="openWgBet('${n}','bg-coral')" class="wg-ball ${ballCls(n)}"><div class="wg-ball-inner">${n}</div></div>`).join(''); }
+    function renderWgHistory() {
+        document.getElementById('wg-recent-5').innerHTML = wgHistory.slice(0,5).map(h => `<div class="wg-ball wg-ball-sm ${ballCls(h.n)}"><div class="wg-ball-inner">${h.n}</div></div>`).join('');
+        document.getElementById('wg-history-rows').innerHTML = wgHistory.slice(0,10).map(h => {
+            const g = [1,3,5,7,9].includes(h.n), v = h.n===0||h.n===5;
+            return `<div class="grid grid-cols-12 items-center py-2.5 text-center"><div class="col-span-5 text-gray-700">${h.p}</div><div class="col-span-2 font-black text-base ${g?'text-[#18b660]':'text-[#fb4e4e]'}">${h.n}</div><div class="col-span-3 font-semibold">${h.n>=5?'Big':'Small'}</div><div class="col-span-2 flex justify-center gap-1"><span class="w-2.5 h-2.5 rounded-full ${g?'bg-[#18b660]':'bg-[#fb4e4e]'}"></span>${v?'<span class="w-2.5 h-2.5 rounded-full bg-[#b659fe]"></span>':''}</div></div>`;
+        }).join('');
+        document.getElementById('wg-page-label').innerText = `${wgPage}/50`;
+    }
+    function changeWgPage(d) { wgPage = Math.min(50, Math.max(1, wgPage + d)); renderWgHistory(); }
+    function renderWgMyHistory() {
+        document.getElementById('wg-my-rows').innerHTML = wgMyHistory.length ? wgMyHistory.map(b => `<div class="flex justify-between text-xs border-b pb-2"><span>${b.sel} (৳${b.amt})</span><span class="font-bold">${b.res}</span></div>`).join('') : '<div class="text-center py-6 text-xs text-gray-400">No data</div>';
+    }
+    function switchWgTab(t) {
+        document.getElementById('wg-panel-history').classList.toggle('hidden', t!=='history');
+        document.getElementById('wg-panel-my').classList.toggle('hidden', t!=='my');
+        document.getElementById('wgtab-history').className = t==='history' ? 'bg-coral text-white font-bold text-xs py-2.5 rounded-xl' : 'bg-white text-gray-600 font-semibold text-xs py-2.5 rounded-xl';
+        document.getElementById('wgtab-my').className = t==='my' ? 'bg-coral text-white font-bold text-xs py-2.5 rounded-xl' : 'bg-white text-gray-600 font-semibold text-xs py-2.5 rounded-xl';
+    }
+    function setWgMult(m, btn) { wgMult = m; document.querySelectorAll('.wg-mult-btn').forEach(b=>b.className='wg-mult-btn bg-[#f7f8ff] text-gray-600 text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0'); btn.className='wg-mult-btn bg-[#18b660] text-white text-xs font-bold px-2.5 py-1.5 rounded-lg shrink-0'; }
+    function setModalMult(m, btn) { document.getElementById('wg-bet-qty').value = m; document.querySelectorAll('.m-mult-btn').forEach(b=>b.className='m-mult-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold'); btn.className='m-mult-btn bg-[#ffa82e] text-white px-2.5 py-1 rounded text-xs font-bold'; updateBetTotalLabel(); }
+    function setWgBase(v, btn) { wgBase = v; document.querySelectorAll('.wg-base-btn').forEach(b=>b.className='wg-base-btn bg-gray-100 text-gray-700 px-2.5 py-1 rounded text-xs font-bold'); btn.className='wg-base-btn bg-[#ffa82e] text-white px-2.5 py-1 rounded text-xs font-bold'; updateBetTotalLabel(); }
+    function openWgBet(sel, cls) { wgActiveSel = sel; document.getElementById('wg-bet-sel').innerText = sel; document.getElementById('wg-bet-head').className = `bet-notch ${cls} text-white p-4 text-center font-bold`; document.getElementById('wg-bet-qty').value = wgMult; updateBetTotalLabel(); document.getElementById('modal-wg-bet').classList.remove('hidden'); }
+    function adjustWgQty(d) { const el = document.getElementById('wg-bet-qty'); el.value = Math.max(1, parseInt(el.value||1)+d); updateBetTotalLabel(); }
+    function updateBetTotalLabel() {
+        const qty = Math.max(1, parseInt(document.getElementById('wg-bet-qty')?.value || 1));
+        const total = (qty * wgBase).toFixed(2);
+        const btn = document.getElementById('wg-total-btn');
+        if (btn) btn.innerText = `Total amount ৳${total}`;
+    }
+    function confirmWgBet() {
+        if (!document.getElementById('wg-agree').checked) return showToast('Agree pre-sale rules first', 'err');
+        const qty = Math.max(1, parseInt(document.getElementById('wg-bet-qty').value||1));
+        const amt = qty * wgBase;
+        if (amt > balance) { document.getElementById('modal-wg-bet').classList.add('hidden'); return showToast('Insufficient balance', 'err'); }
+        balance -= amt; updateUI();
+        wgPending.push({ sel: wgActiveSel, amt, p: String(wgPeriod) });
+        wgMyHistory.unshift({ sel: wgActiveSel, amt, p: String(wgPeriod), res: 'Pending' });
+        renderWgMyHistory(); document.getElementById('modal-wg-bet').classList.add('hidden'); showToast(`Bet placed: ৳${amt}`);
+    }
+
+    function pickWinningNumberForBet(bet) {
+        const shouldWin = Math.random() < WIN_RATE;
+        const match = (n) => {
+            if (bet.sel === String(n)) return true;
+            if (bet.sel === 'Big' && n >= 5) return true;
+            if (bet.sel === 'Small' && n < 5) return true;
+            if (bet.sel === 'Green' && [1,3,5,7,9].includes(n)) return true;
+            if (bet.sel === 'Red' && [0,2,4,6,8].includes(n)) return true;
+            if (bet.sel === 'Violet' && (n === 0 || n === 5)) return true;
+            return false;
+        };
+        const pool = [0,1,2,3,4,5,6,7,8,9].filter(n => shouldWin ? match(n) : !match(n));
+        return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function tickWingo30() {
+        wgTimeLeft--;
+        if (wgTimeLeft <= 0) {
+            const winNum = wgPending.length ? pickWinningNumberForBet(wgPending[0]) : Math.floor(Math.random()*10);
+            const overlay = document.getElementById('wg-draw-overlay');
+            document.getElementById('draw-card-1').innerText = winNum;
+            document.getElementById('draw-card-2').innerText = winNum;
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.add('hidden'), 1800);
+
+            wgHistory.unshift({ p: String(wgPeriod), n: winNum }); if (wgHistory.length>20) wgHistory.pop();
+            let roundWin = 0;
+            wgPending.forEach(b => {
+                const isB = winNum>=5, isG = [1,3,5,7,9].includes(winNum), isR = [0,2,4,6,8].includes(winNum), isV = winNum===0||winNum===5;
+                let w = 0;
+                if (b.sel===String(winNum)) w = b.amt*9;
+                else if (b.sel==='Big'&&isB) w = b.amt*2;
+                else if (b.sel==='Small'&&!isB) w = b.amt*2;
+                else if (b.sel==='Green'&&isG) w = b.amt*2;
+                else if (b.sel==='Red'&&isR) w = b.amt*2;
+                else if (b.sel==='Violet'&&isV) w = b.amt*4.5;
+                const rec = wgMyHistory.find(m=>m.p===b.p && m.res==='Pending');
+                if (rec) rec.res = w>0 ? `Won +৳${w.toFixed(2)}` : 'Lost';
+                roundWin += w;
+            });
+            if (roundWin > 0) {
+                balance += roundWin;
+                document.getElementById('win-amt-text').innerText = roundWin.toFixed(2);
+                document.getElementById('modal-win').classList.remove('hidden');
+                playWinApplauseSound();
+            }
+            wgPending = []; wgPeriod++; wgTimeLeft = 30;
+            document.getElementById('wg-period').innerText = wgPeriod;
+            updateUI(); renderWgHistory(); renderWgMyHistory();
+        }
+        const s = String(wgTimeLeft).padStart(2,'0');
+        document.getElementById('wg-timer').innerHTML = `<span class="bg-white text-gray-900 rounded px-1.5">0</span><span class="bg-white text-gray-900 rounded px-1.5">0</span><span>:</span><span class="bg-white text-gray-900 rounded px-1.5">${s[0]}</span><span class="bg-white text-gray-900 rounded px-1.5">${s[1]}</span>`;
+    }
+
+    function updateUI() {
+        document.querySelectorAll('.bal-val').forEach(el => el.innerText = balance.toFixed(2));
+        document.getElementById('w-dep').innerText = totalDep.toFixed(2);
+        document.getElementById('w-wd').innerText = totalWd.toFixed(2);
+        document.getElementById('act-bonus').innerText = totalBonus.toFixed(2);
+        document.getElementById('act-total-bonus').innerText = (3657.12 + totalBonus).toFixed(2);
+        document.getElementById('promo-bonus').innerText = (invBonus500Claimed ? 500 : 0).toFixed(2);
+        document.getElementById('inv-count').innerText = referrals.length;
+        document.getElementById('inv-total-dep').innerText = referrals.reduce((s,r)=>s+(r.deposited||0),0).toFixed(2);
+        const now = Date.now();
+        const qual = referrals.filter(r => r.deposited>=300 && (now-r.time)<=24*60*60*1000).length;
+        document.getElementById('inv-qual').innerText = Math.min(5, qual);
+        document.getElementById('inv-bar').style.width = `${Math.min(100,(qual/5)*100)}%`;
+        if (currentUser) {
+            document.getElementById('acc-name').innerText = currentUser.name;
+            document.getElementById('acc-uid').innerText = currentUser.uid;
+            document.getElementById('my-inv-code').innerText = currentUser.code;
+        }
+        localStorage.setItem('ab_bal', balance.toFixed(2));
+        localStorage.setItem('ab_dep_tot', totalDep.toFixed(2));
+        localStorage.setItem('ab_wd_tot', totalWd.toFixed(2));
+        localStorage.setItem('ab_bonus_tot', totalBonus.toFixed(2));
+    }
+
+    let toastTimer;
+    function showToast(msg, type='ok') {
+        const t = document.getElementById('toast');
+        document.getElementById('toast-msg').innerText = msg;
+        document.getElementById('toast-icon').className = type==='err'?'fa-solid fa-circle-xmark text-red-400':type==='info'?'fa-solid fa-circle-info text-blue-400':'fa-solid fa-circle-check text-green-400';
+        t.classList.remove('hidden'); clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.classList.add('hidden'), 2600);
+    }
+</script>
+</body>
+</html>
